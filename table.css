@@ -1,0 +1,110 @@
+.table1{
+  margin: 0 0 70px 0;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.test-table1{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tbheader1,
+.tbcell1{
+  border: 1px solid #ddd;
+  padding: 2px;
+  text-align: center;
+}
+
+.table2 {
+  color: black;
+  margin: auto;
+  width: 90%;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.test-table2 {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tbheader2,
+.tbcell2 {
+  border: 1px solid #ddd;
+  padding: 0.5px;
+  text-align: center;
+  font-size: 16px; /* 初期の文字サイズ */
+}
+
+
+/* 画面幅が600px以下の場合 */
+@media screen and (max-width: 600px) {
+  .tbheader2,
+  .tbcell2 {
+    font-size: 10px;
+  }
+}
+
+/* 画面幅が400px以下の場合 */
+@media screen and (max-width: 400px) {
+  .tbheader2,
+  .tbcell2 {
+    font-size: 10px;
+  }
+}
+
+.table3 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, 1fr); /* 初期は4列 */
+}
+
+.item {
+  background: white;
+  border-radius: 8px;
+  border: 3px solid white;
+  text-align: center;
+  padding: 8px;
+  font-size: 1rem; /* 基本文字サイズ */
+}
+
+/* 画面幅が1024px以下の場合（タブレット向け） */
+@media (max-width: 1024px) {
+  .table3 {
+    grid-template-columns: repeat(3, 1fr); /* 3列に変更 */
+  }
+  .item {
+    font-size: 0.9rem; /* 文字サイズを少し小さく */
+  }
+
+}
+
+/* 画面幅が768px以下の場合（スマートフォン向け） */
+@media (max-width: 768px) {
+  .table3 {
+    grid-template-columns: repeat(2, 1fr); /* 2列に変更 */
+  }
+  .item {
+    font-size: 0.8rem; /* さらに文字サイズを小さく */
+  }
+}
+
+/* 画面幅が480px以下の場合（小型スマートフォン向け） */
+@media (max-width: 480px) {
+  .table3 {
+    grid-template-columns: 1fr; /* 1列に変更 */
+  }
+  .item {
+    font-size: 0.7rem; /* 文字サイズをさらに小さく */
+  }
+}
+
+
+.kaka{
+  margin: 0 0 70px 0;
+}
+
+.table5{
+  margin: 0 0 70px 0;
+}

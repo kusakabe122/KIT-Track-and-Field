@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <script>
+    /* http:// で開かれた時、https で正しく表示できるブラウザなら https:// に切り替える
+       （学校サーバーが自動で切り替えないため。https の確認に失敗した環境では http のまま表示） */
+    (function () {
+      if (location.protocol !== "http:" || location.hostname !== "www2.kanazawa-it.ac.jp") return;
+      var to = "https://" + location.host + location.pathname + location.search + location.hash;
+      var done = false, img = new Image();
+      img.onload = function () { if (!done) { done = true; location.replace(to); } };
+      img.onerror = function () { done = true; };
+      setTimeout(function () { done = true; }, 4000);
+      img.src = "https://" + location.host + location.pathname.replace(/[^\/]*$/, "") + "img/riku2.jpg";
+    })();
+  </script>
+  <link rel="canonical" href="https://www2.kanazawa-it.ac.jp/tandfkit/activity.html">
+  <title>金沢工業大学陸上競技部-活動紹介</title>
+  <meta name="description" content="金沢工業大学陸上競技部公式ホームページです">
+  <meta property="og:site_name" content="金沢工業大学陸上競技部">
+  <meta property="og:title" content="金沢工業大学陸上競技部-活動紹介">
+  <meta name="theme-color" content="#00447e">
+  <link rel="apple-touch-icon" href="img/riku2.jpg">
+  <link rel="icon" href="img/riku2.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@700;800&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=20261215">
+  <link rel="stylesheet" href="css/pages.css?v=20261215">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header is-clear">
+    <a class="brand" href="index.html" aria-label="金沢工業大学 陸上競技部 ホームへ">
+      <span class="brand__logos">
+        <img class="brand__logo brand__logo--color" src="img/kit_english.png" alt="KIT Kanazawa Institute of Technology" width="953" height="122">
+        <img class="brand__logo brand__logo--white" src="img/kit_english_white.png" alt="" width="953" height="122">
+      </span>
+      <span class="brand__club"><b>陸上競技部</b><small>TRACK &amp; FIELD</small></span>
+    </a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul class="gnav__list">
+        <li><a class="gnav__link" href="news.html"><span class="en">NEWS</span><span class="jp">お知らせ</span></a></li>
+        <li><a class="gnav__link" href="activity.html" aria-current="page"><span class="en">ACTIVITY</span><span class="jp">活動紹介</span></a></li>
+        <li><a class="gnav__link" href="member.html"><span class="en">MEMBER</span><span class="jp">部員紹介</span></a></li>
+        <li><a class="gnav__link" href="schedule.html"><span class="en">SCHEDULE</span><span class="jp">年間予定</span></a></li>
+        <li><a class="gnav__link" href="result.html"><span class="en">RESULT</span><span class="jp">大会結果</span></a></li>
+        <li><a class="gnav__link" href="University%20Record.html"><span class="en">RECORD</span><span class="jp">工大記録</span></a></li>
+        <li><a class="gnav__link" href="inquiry.html"><span class="en">CONTACT</span><span class="jp">お問い合わせ</span></a></li>
+        <li><a class="gnav__cta" href="sinnyusei.html">新入生の方へ</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">
+      <span class="menu-btn__label">MENU</span>
+      <span class="menu-btn__bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__inner">
+      <nav aria-label="メニュー">
+        <ul class="drawer__list en">
+          <li><a href="index.html" style="--i:0"><span class="no">01</span><span class="en">HOME</span><span class="jp">ホーム</span></a></li>
+          <li><a href="news.html" style="--i:1"><span class="no">02</span><span class="en">NEWS</span><span class="jp">お知らせ</span></a></li>
+          <li><a href="activity.html" style="--i:2" aria-current="page"><span class="no">03</span><span class="en">ACTIVITY</span><span class="jp">活動紹介</span></a></li>
+          <li><a href="member.html" style="--i:3"><span class="no">04</span><span class="en">MEMBER</span><span class="jp">部員紹介</span></a></li>
+          <li><a href="schedule.html" style="--i:4"><span class="no">05</span><span class="en">SCHEDULE</span><span class="jp">年間予定</span></a></li>
+          <li><a href="result.html" style="--i:5"><span class="no">06</span><span class="en">RESULT</span><span class="jp">大会結果</span></a></li>
+          <li><a href="University%20Record.html" style="--i:6"><span class="no">07</span><span class="en">RECORD</span><span class="jp">工大記録</span></a></li>
+          <li><a href="inquiry.html" style="--i:7"><span class="no">08</span><span class="en">CONTACT</span><span class="jp">お問い合わせ</span></a></li>
+          <li><a href="sinnyusei.html" style="--i:8"><span class="no">09</span><span class="en">FRESHMEN</span><span class="jp">新入生の方へ</span></a></li>
+        </ul>
+      </nav>
+      <div class="drawer__foot sns"><a href="https://twitter.com/kitT_and_F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>X（旧Twitter）</a><a href="https://www.instagram.com/kit.t_f/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero" data-header-clear>
+      <div class="page-hero__bg" data-parallax="0.25"><img src="img/top/top03.webp" alt="" style="object-position:center 40%"></div>
+      <div class="page-hero__inner container">
+        <nav class="crumb" aria-label="パンくずリスト"><a href="index.html">HOME</a><span>/</span><span>ACTIVITY</span></nav>
+        <h1 class="page-hero__title" data-split>ACTIVITY</h1>
+        <p class="page-hero__jp">活動紹介</p>
+      </div>
+    </section>
+
+    <!-- ===== 幹部構成 ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="page-intro">
+          <div class="sec-head" style="margin-bottom:0">
+            <span class="sec-head__en" data-split>LEADERS</span>
+            <span class="sec-head__jp" data-reveal>2026 幹部構成</span>
+          </div>
+        </div>
+        <div class="leaders" data-stagger="0.08">
+          <div class="leader"><p class="leader__role">HEAD COACH</p><p class="leader__role-jp">監督</p><p class="leader__name">畝本 紗斗子</p></div>
+          <div class="leader"><p class="leader__role">ADVISER</p><p class="leader__role-jp">顧問</p><p class="leader__name">向井 宏明</p></div>
+          <div class="leader"><p class="leader__role">CAPTAIN</p><p class="leader__role-jp">部長</p><p class="leader__name">森田 幸祐</p></div>
+          <div class="leader"><p class="leader__role">VICE CAPTAIN</p><p class="leader__role-jp">副部長</p><p class="leader__name">塩原 拓実</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 練習予定 ===== -->
+    <section class="section section--ice">
+      <div class="container">
+        <div class="page-intro">
+          <div class="sec-head" style="margin-bottom:0">
+            <span class="sec-head__en" data-split>PRACTICE</span>
+            <span class="sec-head__jp" data-reveal>活動場所・練習予定</span>
+          </div>
+          <a class="btn" href="schedule.html" data-reveal>年間予定を見る <svg class="arrow" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+        </div>
+
+        <!-- 練習予定を変える時は、下の各曜日の時間・場所を書き換えてください（data-day：0=日〜6=土） -->
+        <div class="week" data-stagger="0.06">
+          <div class="day" data-day="1"><div class="day__head"><p class="day__en en">MON</p><p class="day__jp">月曜日</p></div><p class="day__time">17:30</p><p class="day__place">金沢市営陸上競技場</p></div>
+          <div class="day" data-day="2"><div class="day__head"><p class="day__en en">TUE</p><p class="day__jp">火曜日</p></div><p class="day__time">17:30</p><p class="day__place">金沢市営陸上競技場</p></div>
+          <div class="day" data-day="3"><div class="day__head"><p class="day__en en">WED</p><p class="day__jp">水曜日</p></div><p class="day__time">16:00</p><p class="day__place">金沢市営陸上競技場</p></div>
+          <div class="day day--off" data-day="4"><div class="day__head"><p class="day__en en">THU</p><p class="day__jp">木曜日</p></div><p class="day__time">OFF</p><p class="day__place">フリー</p></div>
+          <div class="day" data-day="5"><div class="day__head"><p class="day__en en">FRI</p><p class="day__jp">金曜日</p></div><p class="day__time">17:30</p><p class="day__place">金沢市営陸上競技場</p></div>
+          <div class="day" data-day="6"><div class="day__head"><p class="day__en en">SAT</p><p class="day__jp">土曜日</p></div><p class="day__time">9:00</p><p class="day__place">金沢市営陸上競技場</p></div>
+          <div class="day day--off" data-day="0"><div class="day__head"><p class="day__en en">SUN</p><p class="day__jp">日曜日</p></div><p class="day__time">OFF</p><p class="day__place">フリー</p></div>
+        </div>
+        <p class="week-note" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 8.5 3.5 3.5 0 0 1 18 15H7z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg>
+          雨の場合は体育館に変更になります
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== アクセス ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-head__en" data-split>ACCESS</span>
+          <span class="sec-head__jp" data-reveal>練習場所</span>
+        </div>
+        <div class="access">
+          <div class="access__info" data-reveal="left">
+            <p class="next__label">PRACTICE FIELD</p>
+            <h3>金沢市営陸上競技場</h3>
+            <p>月・火・水・金・土曜日はこちらで練習しています。陸上部に興味のある人は、ぜひ競技場に足を運んでみてください。</p>
+            <a class="btn btn--white btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E6%B2%A2%E5%B8%82%E5%96%B6%E9%99%B8%E4%B8%8A%E7%AB%B6%E6%8A%80%E5%A0%B4" target="_blank" rel="noopener">Googleマップで開く <svg class="arrow" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4"/></svg></a>
+          </div>
+          <div class="access__map" data-reveal="mask">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6411.087656776906!2d136.64135107418846!3d36.54099828227061!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff8344772586c8b%3A0x3ba9efd2e2245db5!2z6YeR5rKi5biC5Za26Zm45LiK56u25oqA5aC0!5e0!3m2!1sja!2sjp!4v1736469147249!5m2!1sja!2sjp" title="金沢市営陸上競技場の地図" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer__big" aria-hidden="true">KIT TRACK &amp; FIELD</p>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="img/kit_english_white.png" alt="KIT Kanazawa Institute of Technology" width="953" height="122">
+          <p>金沢工業大学 陸上競技部<br>練習拠点：金沢市営陸上競技場</p>
+        </div>
+        <div>
+          <p class="footer__title">MENU</p>
+          <nav class="footer__nav" aria-label="フッターメニュー">
+          <a href="index.html"><span class="en">HOME</span><span class="jp">ホーム</span></a>
+          <a href="news.html"><span class="en">NEWS</span><span class="jp">お知らせ</span></a>
+          <a href="activity.html"><span class="en">ACTIVITY</span><span class="jp">活動紹介</span></a>
+          <a href="member.html"><span class="en">MEMBER</span><span class="jp">部員紹介</span></a>
+          <a href="schedule.html"><span class="en">SCHEDULE</span><span class="jp">年間予定</span></a>
+          <a href="result.html"><span class="en">RESULT</span><span class="jp">大会結果</span></a>
+          <a href="University%20Record.html"><span class="en">RECORD</span><span class="jp">工大記録</span></a>
+          <a href="inquiry.html"><span class="en">CONTACT</span><span class="jp">お問い合わせ</span></a>
+          <a href="sinnyusei.html"><span class="en">FRESHMEN</span><span class="jp">新入生の方へ</span></a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer__title">FOLLOW US</p>
+          <div class="sns"><a href="https://twitter.com/kitT_and_F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>X（旧Twitter）</a><a href="https://www.instagram.com/kit.t_f/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a></div>
+          <p style="margin-top:14px;font-size:12.5px;opacity:.75">ご質問はSNSのDMにてお待ちしております。</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; <span data-year>2026</span> Kanazawa Institute of Technology Track &amp; Field</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="ページの先頭へ戻る">
+    <svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25.5"/><circle class="bar" cx="27" cy="27" r="25.5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/data/schedule.js?v=20261215" defer></script>
+  <script src="js/site.js?v=20261215" defer></script>
+  <script src="js/activity.js?v=20261215" defer></script>
+  <script src="js/countdown.js?v=20261215" defer></script>
+</body>
+</html>

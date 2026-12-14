@@ -1,0 +1,251 @@
+@charset "utf-8" ;
+
+html {
+  font-size: 100%;
+}
+
+body{
+  font-family: "Yu Gothic Medium", "游ゴシック Medium", YuGothic, "游ゴシック体", "ヒラギノ角ゴ Pro W3", serif;
+  line-height:1.7;
+  color: black;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  min-height: 100vh;
+  padding-bottom: 120px;
+  box-sizing: border-box;
+}
+
+main {
+  flex: 1;
+}
+
+.koudai{
+  position: relative;
+}
+
+h1{
+  color: blue;
+  font-family: serif; 
+  text-align: center;
+  font-size: clamp(1.8rem, calc(1.5vw + 1.5rem), 3.2rem);
+  padding: 0.25em 0.5em;
+}
+
+.rink{
+  justify-content: center;
+}
+
+.center1 img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.center2 img{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+footer{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  background: #00a;
+  text-align: center;
+}
+
+footer p{
+  color: #fff;
+  font-size: 1rem;
+  font-family: serif;
+}
+
+footer a{
+  color: white;
+  font-size: 1rem;
+  font-family: serif;
+}
+
+.title{
+  text-align: center;
+  font-size: 300%;
+  font-family: serif;
+}
+
+.nono{
+  margin: 0 0 70px 0;
+  text-align: center;
+}
+
+.toitoi a{
+  font-size: 150%;
+  font-family: serif;
+  color: black;
+}
+
+#site-name {
+  font-size: 24px;
+  color: #666666;
+  padding-top: 15px;
+}
+
+#site-name p {
+  font-size: 12px;
+}
+
+.sticky-top {
+  background-color: #fff;
+  border-top: 2px solid #eee;
+}
+
+.navbar-toggler {
+  margin-left: -30px;
+}
+
+.navbar-toggler-icon {
+  color: #666;
+  width: 100%;
+}
+
+.nav-ja {
+  color: white;
+}
+
+/* 通常のリンクカラー */
+nav a {
+  color: white;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+nav a:hover {
+  color: blue; /* ホバー時の文字色 */
+  background-color: white; /* ホバー時の背景色 */
+}
+
+/* nav-link にもホバー時の色反転 */
+.nav-link {
+  color: white;
+  transition: color 0.3s, background-color 0.3s, border-bottom 0.3s;
+}
+
+.nav-link:hover {
+  color: blue; /* ホバー時の文字色 */
+  background-color: white; /* ホバー時の背景色 */
+  border-bottom: 3px solid #f0e475;
+}
+
+nav .col-lg-2 {
+  padding: 0;
+  margin: 0;
+}
+
+nav .current {
+  border-bottom: 5px solid #fff799;
+  background-color: blue;
+}
+
+
+body, #top {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.kanbu{
+  text-align: center;
+  font-size: 20px;
+}
+
+.file{
+  color: blue;
+  text-align: center;
+}
+
+a.Men {
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	width: 80px;
+	margin: auto;
+	padding: 0.5rem 0.5rem;
+	font-weight: bold;
+	border: 2px solid #272dd9;
+	background: #272dd9;
+	color: #fff;
+	border-radius: 100vh;
+	transition: 0.5s;
+}
+a.Men:hover {
+	color: #272dd9;
+	background: #fff;
+}
+
+a.Woman {
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	width: 80px;
+	margin: auto;
+	padding: 0.5rem 0.5rem;
+	font-weight: bold;
+	border: 2px solid #d92771;
+	background: #d92771;
+	color: #fff;
+	border-radius: 100vh;
+	transition: 0.5s;
+}
+
+a.Woman:hover {
+	color: #d92771;
+	background: #fff;
+}
+
+
+.buttons{
+  justify-content: center;
+  display: flex;
+  font-family: serif;
+}
+
+.tizu{
+  text-align: center;
+  margin: 0 auto;
+}
+
+.click{
+  text-align: center;
+  color: blue;
+  font-family: serif; 
+  text-decoration: underline;
+  text-decoration-color: red;
+  font-size: 25px
+}
+
+@media screen and (max-width: 991px) {
+  .nav-link {
+      border-bottom: 2px solid #eee;
+  }
+
+  #contact-content .cmap img {
+      width: 80%;
+  }
+
+  .pc-nav{
+    display: none;
+  }
+
+  .container{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .test-table1, 
+  .test-table2{
+    font-size: 70%;
+  }
+}

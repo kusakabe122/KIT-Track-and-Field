@@ -1,0 +1,151 @@
+@charset "utf-8";
+
+body {
+    background-color: white;
+}
+
+ol,
+ul {
+    list-style: none;
+    list-style-type: none;
+}
+
+.hamburger a{
+    text-decoration: none;
+    color: white;
+    font-size: 23px;
+    letter-spacing: 0.1em;
+}
+
+.img{
+    max-width: 100%;
+}
+
+.logo img { 
+    width: 90%; 
+}
+
+.hamburger {
+    margin-left: 0;
+    margin-right: auto;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: serif;
+    font-weight: 500;
+}
+
+.hamburger .btn-gNav {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 30px;
+    height: 24px;
+    z-index: 12;
+    box-sizing: border-box;
+    cursor: pointer;
+    -webkit-transition: all 400ms;
+    transition: all 400ms;
+}
+
+.hamburger .btn-gNav span {
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: black;
+    border-radius: 10px;
+    -webkit-transition: all 400ms;
+    transition: all 400ms;
+}
+
+.hamburger .btn-gNav span:nth-child(1) {
+    top: 0;
+}
+
+.hamburger .btn-gNav span:nth-child(2) {
+    top: 10px;
+}
+
+.hamburger .btn-gNav span:nth-child(3) {
+    top: 20px;
+}
+
+.hamburger .btn-gNav.open span:nth-child(1) {
+    background: #ffffff;
+    top: 6px;
+    -webkit-transform: rotate(-45deg);
+    -moz-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+}
+
+.hamburger .btn-gNav.open span:nth-child(2),
+.hamburger .btn-gNav.open span:nth-child(3) {
+    top: 6px;
+    background: #ffffff;
+    -webkit-transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+
+.btn-gNav {
+    display: none;
+}
+
+.gNav .gNav-menu {
+    display: flex;
+    justify-content: space-between;
+    background-color: blue;
+}
+
+.gNav .gNav-menu li {
+    margin: 0 auto;
+    padding: 0 5px;
+}
+
+
+@media screen and (max-width: 800px) {
+    .table1{
+        width: auto;
+    }
+
+
+    .btn-gNav {
+        display: block;
+    }
+
+    .gNav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        font-size: 16px;
+        box-sizing: border-box;
+        z-index: 1;
+        padding-top: 50px;
+        transition: .3s;
+    }
+
+    .gNav.open {
+        right: 0;
+    }
+
+    .gNav .gNav-menu {
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        flex-direction: column;
+        text-align: center;
+        /*justify-content: center;*/
+    }
+
+    .gNav .gNav-menu li {
+        width: 86%;
+        padding: 15px;
+        border-bottom: white 1px solid;
+    }
+
+}

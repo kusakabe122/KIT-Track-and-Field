@@ -1,0 +1,94 @@
+@charset "utf-8" ;
+
+body, h1, h2, h3, p, ul, ol, li, footer {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Arial", sans-serif;
+    line-height: 1.6;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color:cornflowerblue;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Main content */
+main {
+    padding: 2rem;
+}
+
+/* Introduction Section */
+.introduction {
+    background-color: #e0f7fa;
+    border-radius: 5px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Q&A Section */
+.qa {
+    margin-bottom: 2rem;
+}
+
+.qa h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #007acc;
+}
+
+.qa-item {
+    margin-bottom: 1.5rem;
+}
+
+.qa-item p {
+    margin: 0.5rem 0;
+}
+
+.qa-item strong {
+    color: #333;
+}
+
+/* Senpai Message Section */
+.senpai-message {
+    background-color: #fff3e0;
+    border-radius: 5px;
+    padding: 1.5rem;
+}
+
+.senpai-message h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #ff9800;
+    text-align: center;
+}
+
+.message {
+    margin-bottom: 1.5rem;
+}
+
+.message h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.coment{
+    text-align: center;
+    margin: 0 0 70px 0;
+}
+

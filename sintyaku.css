@@ -1,0 +1,66 @@
+.news-list{
+  font-family: serif;
+  list-style: none outside;
+  margin: 0;
+  padding: 0;
+}
+.news-list .item a{
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  border-bottom: 1px solid #CCC;
+}
+.news-list .item:first-child a{
+  border-top: 1px solid #CCC;
+}
+
+.news-list .item .date{
+  margin: auto;
+  min-width: 140px;
+  font-size: 16px;
+  color: black;
+  padding: 20px 20px;
+}
+.news-list .item .category{
+  margin: auto;
+  min-width: 140px;
+}
+.news-list .item .category span{
+  background: blue;
+  color: white;
+  text-align: center;
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 14px;
+  line-height: 1;
+}
+.news-list .item .title{
+  margin: auto;
+  width: 100%;
+  font-size: 16px;
+  text-align: center;
+}
+.news-list .item a:hover .title{
+  color: #00F;
+}
+
+@media screen and (max-width: 767px){
+.news-list .item a{
+  flex-wrap: wrap;
+}
+.news-list .item .date{
+  min-width: 100px;
+}
+.news-list .item .title{
+  margin-top: 10px;
+}
+}
+
+/* 装飾 */
+ 
+*{
+  box-sizing: border-box;
+}

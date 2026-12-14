@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サイト編集ツール｜金沢工業大学 陸上競技部</title>
+  <link rel="icon" href="../img/riku2.ico">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- file:// で直接開いたときの案内 -->
+  <div id="file-protocol-alert" class="protocol-alert" hidden>
+    <div class="protocol-alert__card">
+      <h1>「サイト編集ツールを開く.bat」から起動してください</h1>
+      <p>このファイルを直接ダブルクリックして開くと、ブラウザの制限で保存ができません。</p>
+      <ol>
+        <li>このタブを閉じます。</li>
+        <li>サイトのフォルダにある <b><code>サイト編集ツールを開く.bat</code></b> をダブルクリックします。</li>
+        <li>黒い画面が出て、自動でこの編集画面が開きます（黒い画面は編集中は閉じないでください）。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <!-- 左メニュー -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__badge">KIT T&amp;F</span>
+        <div>
+          <h1>サイト編集ツール</h1>
+          <p>金沢工業大学 陸上競技部</p>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button type="button" class="nav-btn is-active" data-tab="home">
+          <span class="nav-btn__icon">🏠</span>
+          <span class="nav-btn__text"><b>ホーム</b><small>迷ったらここから</small></span>
+        </button>
+      </nav>
+
+      <div class="sidebar__group-label">よく使う</div>
+      <nav class="sidebar__nav">
+        <button type="button" class="nav-btn" data-tab="news">
+          <span class="nav-btn__icon">📰</span>
+          <span class="nav-btn__text"><b>お知らせ</b><small>大会の案内・結果・活動報告</small></span>
+          <span class="nav-btn__count" id="badge-news-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="schedule">
+          <span class="nav-btn__icon">📅</span>
+          <span class="nav-btn__text"><b>年間予定</b><small>大会の日程・残り○日の表示</small></span>
+          <span class="nav-btn__count" id="badge-schedule-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="results">
+          <span class="nav-btn__icon">🏆</span>
+          <span class="nav-btn__text"><b>大会結果・工大記録</b><small>結果ページ・歴代トップ3</small></span>
+        </button>
+      </nav>
+
+      <div class="sidebar__group-label">ときどき・年に1回</div>
+      <nav class="sidebar__nav">
+        <button type="button" class="nav-btn" data-tab="members">
+          <span class="nav-btn__icon">👥</span>
+          <span class="nav-btn__text"><b>部員紹介</b><small>入部・退部・進級</small></span>
+          <span class="nav-btn__count" id="badge-member-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="photos">
+          <span class="nav-btn__icon">🖼️</span>
+          <span class="nav-btn__text"><b>写真の変更</b><small>トップの写真・ギャラリーなど</small></span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="annual">
+          <span class="nav-btn__icon">🎓</span>
+          <span class="nav-btn__text"><b>新年度の切り替え</b><small>幹部・部長挨拶・練習日</small></span>
+        </button>
+      </nav>
+
+      <div class="sidebar__group-label">仕上げ</div>
+      <nav class="sidebar__nav">
+        <button type="button" class="nav-btn" data-tab="publish">
+          <span class="nav-btn__icon">🚀</span>
+          <span class="nav-btn__text"><b>ネットに公開する</b><small>大学サーバーへアップロード・元に戻す</small></span>
+          <span class="nav-btn__count nav-btn__count--warn" id="badge-changed-count" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <button type="button" id="btn-open-preview" class="btn btn--outline-light btn--full">👀 サイトの見た目を確認</button>
+        <p class="sidebar__note">保存した内容は、このパソコンの中のサイトに反映されます。ネットに出すには「ネットに公開する」で大学サーバーへ送ってください。</p>
+      </div>
+    </aside>
+
+    <!-- メイン -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar__left">
+          <h2 id="topbar-title">ホーム</h2>
+          <p id="topbar-desc">やりたいことを選んでください</p>
+        </div>
+        <div class="topbar__right">
+          <button type="button" id="btn-help-toggle" class="btn btn--subtle btn--sm" hidden>❓ 使い方を表示</button>
+          <button type="button" id="save-state" class="save-state save-state--clean"><span id="save-state-text">✓ すべて保存済み</span></button>
+          <button type="button" id="btn-reload-data" class="btn btn--subtle btn--sm" hidden title="保存していない編集をすべて取り消して、最後に保存した状態に戻します">↺ 編集を取り消す</button>
+          <button type="button" id="btn-save-all" class="btn btn--primary btn--lg" disabled>💾 保存する</button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <div id="help-box" class="help" hidden></div>
+
+        <section class="tab-pane is-active" id="tab-home">
+          <div id="home-root"><div class="loading"><div class="loading__spin"></div>サイトのデータを読み込んでいます…</div></div>
+        </section>
+
+        <section class="tab-pane" id="tab-news" hidden>
+          <div class="split-layout">
+            <div class="panel list-panel">
+              <div class="panel__head">
+                <div>
+                  <h3>お知らせ一覧</h3>
+                  <p class="muted">クリックすると右側で編集できます</p>
+                </div>
+                <button type="button" id="btn-new-news" class="btn btn--accent">＋ 新しく書く</button>
+              </div>
+              <div class="filter-bar">
+                <input type="search" id="news-search" class="input input--sm" placeholder="🔍 タイトル・本文で探す">
+              </div>
+              <div id="news-list-items" class="item-list"></div>
+            </div>
+            <div class="panel editor-panel" id="news-editor-panel"></div>
+          </div>
+        </section>
+
+        <section class="tab-pane" id="tab-photos" hidden>
+          <div id="photos-editor-root"></div>
+        </section>
+
+        <section class="tab-pane" id="tab-annual" hidden>
+          <div id="annual-editor-root"></div>
+        </section>
+
+        <section class="tab-pane" id="tab-members" hidden>
+          <div id="members-editor-root"></div>
+        </section>
+
+        <section class="tab-pane" id="tab-schedule" hidden>
+          <div id="schedule-editor-root"></div>
+        </section>
+
+        <section class="tab-pane" id="tab-results" hidden>
+          <div id="results-editor-root"></div>
+        </section>
+
+        <section class="tab-pane" id="tab-publish" hidden>
+          <div id="publish-editor-root"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- サイト内の写真・PDFから選ぶ -->
+  <dialog id="media-modal" class="modal modal--wide">
+    <div class="modal__head">
+      <h3 id="media-modal-title">サイト内のファイルから選ぶ</h3>
+      <button type="button" class="modal__close" data-close-modal="media-modal">✕ 閉じる</button>
+    </div>
+    <div class="modal__body">
+      <p class="muted">一度サイトに入れた写真・PDFを使い回せます。クリックすると選べます。</p>
+      <div class="filter-bar" style="padding:10px 0;border:0">
+        <input type="search" id="media-search" class="input input--sm" placeholder="🔍 ファイル名で探す（例: 2026、hokushinetsu）">
+      </div>
+      <div id="media-grid" class="media-picker-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- サイトの見た目プレビュー -->
+  <dialog id="preview-modal" class="modal modal--fullscreen">
+    <div class="modal__head">
+      <div class="preview-controls">
+        <strong>サイトの見た目を確認</strong>
+        <select id="preview-page-select" class="select select--sm" style="width:auto">
+          <option value="index.html">トップページ</option>
+          <option value="news.html">お知らせ</option>
+          <option value="activity.html">活動紹介</option>
+          <option value="sinnyusei.html">新入生の方へ</option>
+          <option value="member.html">部員紹介</option>
+          <option value="schedule.html">年間予定</option>
+          <option value="result.html">大会結果</option>
+          <option value="University%20Record.html">工大記録（男子）</option>
+          <option value="University%20Record_woman.html">工大記録（女子）</option>
+          <option value="inquiry.html">お問い合わせ</option>
+        </select>
+        <div class="seg-btns">
+          <button type="button" class="btn btn--sm is-selected" data-vp="desktop">💻 パソコン</button>
+          <button type="button" class="btn btn--sm" data-vp="mobile">📱 スマホ</button>
+        </div>
+        <label class="preview-date-sim" title="「大会まで残り○日」などが、その日にどう見えるかを確認できます">
+          <span>この日だったら:</span>
+          <input type="date" id="preview-sim-date" class="input input--sm" style="width:auto">
+          <button type="button" id="preview-sim-clear" class="btn btn--sm btn--subtle">今日に戻す</button>
+        </label>
+      </div>
+      <button type="button" class="modal__close" data-close-modal="preview-modal">✕ 閉じる</button>
+    </div>
+    <div class="modal__body preview-frame-wrap" id="preview-frame-wrap">
+      <iframe id="preview-iframe" title="サイトプレビュー"></iframe>
+    </div>
+  </dialog>
+
+  <!-- 汎用モーダル（新規作成・一括貼り付け・進級など） -->
+  <dialog id="generic-modal" class="modal">
+    <div class="modal__head">
+      <h3 id="generic-modal-title">入力補助</h3>
+      <button type="button" class="modal__close" data-close-modal="generic-modal">✕ 閉じる</button>
+    </div>
+    <div class="modal__body" id="generic-modal-body"></div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- 部員名の入力候補 -->
+  <datalist id="member-names-datalist"></datalist>
+
+  <script src="serializers.js"></script>
+  <script src="tabs-extra.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

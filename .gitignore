@@ -1,0 +1,9 @@
+# 編集ツールがこのパソコンの中だけで使うもの（GitHubにも大学サーバーにも上げない）
+_admin/backups/
+_admin/changed-files.json
+_アップロード用/
+*.kit_tmp_*
+
+# Windows が自動で作るファイル
+Thumbs.db
+desktop.ini
